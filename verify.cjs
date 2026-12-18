@@ -31,8 +31,12 @@ assert(!fs.lstatSync(root).isSymbolicLink());
 assert.deepEqual(fs.readdirSync(root).sort(),['manifest.json','signature.bin','web']);
 const input=path.join(root,'web');
 const names=Object.keys(current.files).sort();
-assert(names.includes('index.html') && names.filter(n=>/^clock-[A-Z0-9]{8}\.js$/.test(n)).length===1);
-assert.equal(names.length,current.version===1?20:21);
+const oldEntry='clock-3JCSPGBE.js';
+const keepPrevious=current.version>=4;
+const scripts=names.filter(n=>/^clock-[A-Z0-9]{8}\.js$/.test(n));
+assert(names.includes('index.html') && scripts.length===(keepPrevious?2:1));
+assert.equal(names.length,current.version===1?20:keepPrevious?22:21);
+if(keepPrevious)assert.equal(current.files[oldEntry],'408be85adaaf92785a19bf380bea27a6964e85bb9e877cee189055f8c6f04cca');
 if(current.version>=2)assert(names.includes('check.html'));
 assert.equal(names.filter(n=>n.endsWith('.glb')).length,3);
 for(const dir of [input,path.join(input,'assets')]) assert(fs.lstatSync(dir).isDirectory());
@@ -46,6 +50,11 @@ for (const n of names) {
   assert.equal(digest(data),current.files[n],'Modified file '+n);
   limit-=data.length;
   served.set(n,data);
+}
+if(keepPrevious){
+  const start=scripts.find(n=>n!==oldEntry);
+  assert(!!start && served.get('index.html').includes('src="./'+start+'"'));
+  assert(!served.get('index.html').includes(oldEntry));
 }
 // Anchor the history at the original signed version. A rerun of an older
 // workflow cannot republish a previously active version over a later one.

@@ -2,7 +2,7 @@
   "project": "starry-2027-preview",
   "channel": "V007-pages",
   "url": "https://yshu061803-eng.github.io/starry-2027-preview/",
-  "version": 2,
+  "version": 4,
   "files": {
     "assets/dog-EAWLFRF7.glb": "a0816b4bd8a036cd442392c762dcea448a6b4c0259641ed2d80b97e5fab0aae3",
     "assets/egg-OVUOHV3I.glb": "47293db9389b61d0e80384b07a91fc5dc205ca4213eac02b73525bd11e2675e7",
@@ -23,7 +23,8 @@
     "assets/mouse-GK4FNHF2.glb": "a89a054039e71fc08aec2ea7b2b88b79dd7e2395970f832df5e07a4b72377168",
     "assets/post-sign-6WUMWNBK.webp": "272c7c695ad38f726b727488dfc8b738176131b65ba21cfdbf08c48012b8eab6",
     "check.html": "55a74a4b31ab8b63c57cfc2633d327f66565e5bd68d3f6c7f1cb4a38ae333952",
-    "clock-3JCSPGBE.js": "408be85adaaf92785a19bf380bea27a6964e85bb9e877cee189055f8c6f04cca",
-    "index.html": "3d960974af76554f9b80e812fc0447073d8206b0f084d23da755602b202dc8a4"
+    "clock-42D1UID4.js": "4a2e00cd785c8c2ca943a12ae7e7f360e9c9215a0752702da31fa697a44bab6b",
+    "index.html": "c9d0029021935ff8ab1b3e0d6b30043aacfc26e5f71be06237fc4343f3d914d5",
+    "clock-3JCSPGBE.js": "408be85adaaf92785a19bf380bea27a6964e85bb9e877cee189055f8c6f04cca"
   }
 }
