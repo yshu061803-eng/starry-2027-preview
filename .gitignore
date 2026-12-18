@@ -1,0 +1,11 @@
+_site/
+*.dpapi
+*.key
+*.pem
+*.env
+*.log
+.env*
+.cache/
+node_modules/
+*.sqlite*
+*.db
